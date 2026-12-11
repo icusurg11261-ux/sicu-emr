@@ -34,6 +34,14 @@
         #missingTooltip { display: none; position: fixed; z-index: 9999; background: #1e293b; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 0.78rem; line-height: 1.5; max-width: 280px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); pointer-events: none; }
         .text-primary-custom { color: #0d6efd; font-weight: bold; }
     </style>
+<!-- PWA App Icon & Manifest -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SICU 1 EMR">
 </head>
 <body>
 
@@ -776,6 +784,15 @@
         const endVal = document.getElementById('filterMonthEnd').value || 'ALL';
         const diseaseVal = document.getElementById('filterDisease').value || 'AllDisease';
         XLSX.writeFile(wb, `SICU_Logbook_${diseaseVal}_${startVal}_to_${endVal}.xlsx`);
+    }
+</script>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js')
+                .catch(err => console.error('SW registration failed:', err));
+        });
     }
 </script>
 </body>
